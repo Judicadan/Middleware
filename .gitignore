@@ -1,0 +1,38 @@
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+.env
+.env.*
+.local/
+.cache/
+dist/
+build/
+
+# Alembic
+alembic.ini
+# si tu as un alembic.ini de prod ailleurs, ignore-le ici ; conserve /alembic/** (les versions)
+# NE PAS ignorer le dossier des migrations !
+# On garde les migrations :
+# !alembic/
+# !alembic/versions/
+
+# Logs / artefacts
+*.log
+*.sqlite3
+*.db
+*.pid
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Node / Vite front
+admin-ui/node_modules/
+admin-ui/.vite/
+admin-ui/dist/
+admin-ui/.DS_Store
