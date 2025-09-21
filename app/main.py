@@ -4,6 +4,7 @@ import asyncio
 from app.workers.retry_worker import run_retry_loop
 from fastapi.middleware.cors import CORSMiddleware
 from app.workers.retry_worker import run_retry_loop
+from app.middleware.enforce_https import EnforceHTTPSMiddleware
 
 
 app = FastAPI(title="Microfinance Middleware")
@@ -16,6 +17,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(EnforceHTTPSMiddleware)
 
 app.include_router(router_root.router)
 app.include_router(router_auth.router)
