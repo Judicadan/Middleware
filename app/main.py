@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.api import router_root, router_auth, router_transactions, router_banks, router_banks_admin, router_microfinances_admin, router_admin_supervision, router_microfinances
+from app.api import router_root, router_auth, router_transactions, router_banks, router_banks_admin, router_microfinances_admin, router_admin_supervision, router_microfinances, router_payouts
 import asyncio
 from app.workers.retry_worker import run_retry_loop
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,6 +26,7 @@ app.include_router(router_transactions.router)
 app.include_router(router_banks_admin.router)
 app.include_router(router_microfinances_admin.router)
 app.include_router(router_admin_supervision.router)
+app.include_router(router_payouts.router)
 
 @app.on_event("startup")
 async def _startup():
