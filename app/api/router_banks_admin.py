@@ -1,16 +1,18 @@
 # app/api/router_banks_admin.py
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+# app/api/router_banks_admin.py
+from fastapi import APIRouter, Depends, HTTPException, status, Query, Body
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 import secrets, re
 
-from app.security.oauth2 import require_scope
+from app.security.oauth2 import require_scope, oauth2_scheme  # ✅ un seul import
 from app.db.session import get_db
 from app.models.bank import Bank
 from app.schemas.banks_admin import BankCreate, BankUpdate, BankOut, BankCreated
-from app.security.hashing import hash_secret as hash_password  
+from app.security.hashing import hash_secret as hash_password
 
 router = APIRouter(prefix="/admin/banks", tags=["admin-banks"])
+
 
 def _slugify(s: str) -> str:
     s = s.strip().lower()
@@ -98,6 +100,7 @@ def update_bank(bank_id: int, payload: BankUpdate, db: Session = Depends(get_db)
     db.commit(); db.refresh(bank)
     return bank
 
+
 @router.post("/{bank_id}/rotate-hmac",
              dependencies=[Depends(require_scope("admin:write"))])
 def rotate_hmac(bank_id: int, key_id: str = Query(..., min_length=1), db: Session = Depends(get_db)):
@@ -123,3 +126,5 @@ def delete_bank(bank_id: int, db: Session = Depends(get_db)):
     db.delete(bank)
     db.commit()
 
+
+      

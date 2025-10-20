@@ -4,8 +4,15 @@ import asyncio
 from app.workers.retry_worker import run_retry_loop
 from fastapi.middleware.cors import CORSMiddleware
 from app.workers.retry_worker import run_retry_loop
-from app.middleware.enforce_https import EnforceHTTPSMiddleware
+from app.api import router_balance
 
+from app.middleware.enforce_https import EnforceHTTPSMiddleware
+from app.db.session import engine
+from app.db.boot_patches import apply_boot_patches
+
+
+
+apply_boot_patches(engine)
 
 app = FastAPI(title="Microfinance Middleware")
 
@@ -18,7 +25,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(EnforceHTTPSMiddleware)
-
 app.include_router(router_root.router)
 app.include_router(router_auth.router)
 app.include_router(router_banks.router)
@@ -27,6 +33,8 @@ app.include_router(router_banks_admin.router)
 app.include_router(router_microfinances_admin.router)
 app.include_router(router_admin_supervision.router)
 app.include_router(router_payouts.router)
+app.include_router(router_balance.router)  
+
 
 @app.on_event("startup")
 async def _startup():

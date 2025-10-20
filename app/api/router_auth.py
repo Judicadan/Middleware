@@ -67,3 +67,5 @@ def admin_login(password: str = Form(...)):
     from app.security.oauth2 import create_access_token
     token = create_access_token(sub="admin", scopes=["admin:read","admin:write"])
     return {"access_token": token, "token_type": "bearer", "expires_in": 3600}
+
+

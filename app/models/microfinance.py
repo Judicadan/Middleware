@@ -17,3 +17,10 @@ class Microfinance(Base):
 
     # NEW: pour SOAP si la MFI exige un SOAPAction spécifique (facultatif)
     soap_action: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+    # Clés HMAC pour signature entrante
+    hmac_key_id: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    hmac_secret: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    hmac_prev_key_id: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    hmac_secret_prev: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
